@@ -1,0 +1,255 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GAMEFINITY - Play Free Games</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #080d1c;
+  color: white;
+}
+
+header {
+  background: linear-gradient(135deg,#172554,#312e81);
+  padding: 30px 15px;
+  text-align: center;
+}
+
+header h1 {
+  font-size: 38px;
+  color: #60a5fa;
+  margin: 5px;
+}
+
+header p {
+  color: #dbeafe;
+}
+
+.container {
+  max-width: 950px;
+  margin: auto;
+  padding: 20px;
+}
+
+h2 {
+  text-align: center;
+}
+
+.games {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 18px;
+}
+
+.card {
+  background: #17233c;
+  border: 1px solid #33466d;
+  border-radius: 18px;
+  padding: 22px;
+  text-align: center;
+}
+
+.card h2 {
+  color: #93c5fd;
+}
+
+button {
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 10px;
+  font-size: 16px;
+  cursor: pointer;
+  margin: 5px;
+}
+
+button:hover {
+  background: #1d4ed8;
+}
+
+#gameArea {
+  margin-top: 25px;
+  padding: 22px;
+  min-height: 180px;
+  background: #17233c;
+  border-radius: 18px;
+  text-align: center;
+}
+
+input {
+  width: 120px;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 17px;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #94a3b8;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>🎮 GAMEFINITY</h1>
+  <p>YOUR WORLD OF GAMES</p>
+  <p>Play • Explore • Enjoy</p>
+</header>
+
+<div class="container">
+
+<h2>🔥 Choose Your Game</h2>
+
+<div class="games">
+
+<div class="card">
+<h2>🥕 Vegetable Quiz</h2>
+<p>Test your knowledge!</p>
+<button onclick="vegetable()">Play Now</button>
+</div>
+
+<div class="card">
+<h2>🔢 Number Game</h2>
+<p>Guess the secret number!</p>
+<button onclick="numberGame()">Play Now</button>
+</div>
+
+<div class="card">
+<h2>🧮 Maths Challenge</h2>
+<p>Test your maths skills!</p>
+<button onclick="mathGame()">Play Now</button>
+</div>
+
+<div class="card">
+<h2>✊ Rock Paper Scissors</h2>
+<p>Play against computer!</p>
+<button onclick="rps()">Play Now</button>
+</div>
+
+</div>
+
+<div id="gameArea">
+<h2>Welcome to GAMEFINITY!</h2>
+<p>Select any game above and start playing.</p>
+</div>
+
+</div>
+
+<footer>
+<p>© 2026 GAMEFINITY</p>
+<p>Free Games • No Login Required</p>
+</footer>
+
+<script>
+const area = document.getElementById("gameArea");
+
+function vegetable() {
+area.innerHTML = `
+<h2>🥕 Vegetable Quiz</h2>
+<p>Which vegetable is orange?</p>
+<button onclick="vegAnswer('Carrot')">Carrot</button>
+<button onclick="vegAnswer('Potato')">Potato</button>
+<button onclick="vegAnswer('Onion')">Onion</button>
+<p id="result"></p>
+`;
+}
+
+function vegAnswer(answer) {
+document.getElementById("result").innerText =
+answer === "Carrot" ? "Correct! 🎉" : "Try Again!";
+}
+
+let secret;
+
+function numberGame() {
+secret = Math.floor(Math.random()*10)+1;
+
+area.innerHTML = `
+<h2>🔢 Number Game</h2>
+<p>Guess a number between 1 and 10</p>
+<input id="guess" type="number">
+<button onclick="checkNumber()">Check</button>
+<p id="result"></p>
+`;
+}
+
+function checkNumber() {
+let n = Number(document.getElementById("guess").value);
+
+document.getElementById("result").innerText =
+n === secret ? "You Won! 🎉" :
+n < secret ? "Try a bigger number!" :
+"Try a smaller number!";
+}
+
+function mathGame() {
+let a = Math.floor(Math.random()*10)+1;
+let b = Math.floor(Math.random()*10)+1;
+
+area.innerHTML = `
+<h2>🧮 Maths Challenge</h2>
+<p>${a} + ${b} = ?</p>
+<input id="mathAnswer" type="number">
+<button onclick="checkMath(${a+b})">Submit</button>
+<p id="result"></p>
+`;
+}
+
+function checkMath(correct) {
+let answer = Number(document.getElementById("mathAnswer").value);
+
+document.getElementById("result").innerText =
+answer === correct ? "Correct Answer! 🎉" : "Try Again!";
+}
+
+function rps() {
+area.innerHTML = `
+<h2>✊ Rock Paper Scissors</h2>
+<p>Choose your move!</p>
+<button onclick="playRPS('Rock')">Rock</button>
+<button onclick="playRPS('Paper')">Paper</button>
+<button onclick="playRPS('Scissors')">Scissors</button>
+<p id="result"></p>
+`;
+}
+
+function playRPS(user) {
+let choices = ["Rock","Paper","Scissors"];
+let computer = choices[Math.floor(Math.random()*3)];
+
+let result;
+
+if(user === computer) {
+result = "It's a Tie!";
+}
+else if(
+(user === "Rock" && computer === "Scissors") ||
+(user === "Paper" && computer === "Rock") ||
+(user === "Scissors" && computer === "Paper")
+) {
+result = "You Win! 🎉";
+}
+else {
+result = "Computer Wins!";
+}
+
+document.getElementById("result").innerText =
+"You: " + user + " | Computer: " + computer + " | " + result;
+}
+</script>
+
+</body>
+</html>
